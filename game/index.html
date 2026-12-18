@@ -1,74 +1,74 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>EMBER DUEL 27 — 9 Relics, 3 Lanes, 1 Crown</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:Georgia,'Times New Roman',serif;-webkit-user-select:none;user-select:none}
-body{background:#0a0418;color:#ffe9b8;overflow:hidden}
-#app{width:1024px;height:576px;margin:auto;position:relative;padding:8px 14px 10px;
-background:
- radial-gradient(560px 300px at 12% -8%,rgba(255,122,0,.55),transparent 60%),
- radial-gradient(620px 340px at 88% -10%,rgba(190,24,255,.5),transparent 62%),
- radial-gradient(700px 420px at 50% 118%,rgba(255,45,120,.35),transparent 65%),
- radial-gradient(3px 3px at 8% 30%,#fff9,transparent),radial-gradient(3px 3px at 92% 24%,#ffd23fbb,transparent),radial-gradient(2px 2px at 70% 8%,#fff9,transparent),radial-gradient(2px 2px at 30% 90%,#ff9ec7aa,transparent),radial-gradient(3px 3px at 55% 45%,#ffffff55,transparent),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px),
- linear-gradient(180deg,#2b0f55,#170737 55%,#0d0424)}
+body{background:#070302;color:#f3e2b3;overflow:hidden}
+#app{width:1024px;height:576px;margin:auto;position:relative;padding:10px 34px 8px;
+background:linear-gradient(rgba(5,2,0,.42),rgba(5,2,0,.30) 40%,rgba(5,2,0,.55)),url(assets/table.webp) center/cover}
 header{display:flex;align-items:center;gap:12px}
-h1{font-size:34px;letter-spacing:2px;color:#ffd23f;text-shadow:0 3px 0 #b33a12,0 0 26px #ff8a00;white-space:nowrap}
-.sub{font-size:12px;letter-spacing:3px;color:#ffb3ff;font-weight:bold}
-.hud{display:flex;gap:7px;margin-left:auto}
-.box{background:rgba(20,6,48,.88);border:2px solid #ffd23f;border-radius:10px;padding:3px 9px;text-align:center;min-width:74px;box-shadow:0 4px 14px #0009}
-.box b{font-size:21px;display:block;color:#fff;line-height:1.05}.box span{font-size:10px;letter-spacing:1.5px;color:#ffb3ff;font-weight:bold}
-.box.foe{border-color:#ff4d8d}.box.life{border-color:#3dff9e}
-.opp{display:flex;align-items:center;gap:8px;margin:7px 2px 5px}
-.back{width:40px;height:52px;border-radius:8px;background:repeating-linear-gradient(45deg,#6d28d9,#6d28d9 8px,#f59e0b 8px,#f59e0b 16px);border:3px solid #ffd23f;display:grid;place-items:center;font-size:26px;color:#fff;box-shadow:0 6px 14px #000a}
-.oppname{font-size:21px;font-weight:bold;letter-spacing:2px;color:#ff9ec7;text-shadow:0 2px 0 #5b1030}
-.bar{flex:1;height:18px;background:#2a0a3d;border:2px solid #ff4d8d;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff2d78,#ffb347);transition:width .4s}
-.bar.you{border-color:#3dff9e}.bar.you i{background:linear-gradient(90deg,#00c853,#b6ff5e)}
+h1{font-size:33px;letter-spacing:3px;color:#f6c453;text-shadow:0 2px 0 #4a2405,0 4px 14px #000,0 0 24px rgba(255,140,0,.55);white-space:nowrap}
+.sub{font-size:11px;letter-spacing:4px;color:#e8d9ae;font-weight:bold;text-shadow:0 2px 4px #000}
+.hud{display:flex;gap:6px;margin-left:auto}
+.box{background:linear-gradient(180deg,rgba(46,28,10,.94),rgba(20,11,4,.94));border:1px solid #c9973f;outline:1px solid #000;border-radius:8px;padding:3px 8px;text-align:center;min-width:70px;box-shadow:0 6px 14px #000c,inset 0 1px 0 #ffe9a866}
+.box b{font-size:20px;display:block;color:#fff7dd;line-height:1.05;text-shadow:0 2px 3px #000}.box span{font-size:9px;letter-spacing:1.5px;color:#e6c87a;font-weight:bold}
+.box.foe{border-color:#b03a3a}.box.life{border-color:#5da85d}
+.opp{display:flex;align-items:center;gap:8px;margin:6px 2px 5px}
+.back{width:38px;height:50px;border-radius:6px;background:radial-gradient(circle at 50% 42%,#7a1f1f 0 26%,transparent 27%),repeating-linear-gradient(45deg,#3d0d12,#3d0d12 6px,#57161d 6px,#57161d 12px);border:2px solid #c9973f;display:grid;place-items:center;font-size:22px;color:#f6c453;box-shadow:0 8px 16px #000d,inset 0 0 0 3px #1a0508;transform:rotate(-3deg)}
+.back:nth-child(even){transform:rotate(3deg)}
+.oppname{font-size:19px;font-weight:bold;letter-spacing:2px;color:#f0b9a0;text-shadow:0 2px 5px #000}
+.bar{flex:1;height:16px;background:rgba(10,4,2,.85);border:1px solid #b03a3a;border-radius:99px;overflow:hidden;box-shadow:inset 0 3px 6px #000}
+.bar i{display:block;height:100%;background:linear-gradient(180deg,#ff8a6b,#a81f1f 55%,#6d0f0f);transition:width .4s}
 .lanes{display:flex;gap:12px}
-.lane{flex:1;border-radius:16px;padding:6px 10px 8px;text-align:center;border:3px solid;box-shadow:inset 0 0 34px #0007,0 8px 20px #0008;cursor:pointer}
-.lane:nth-child(1){background:linear-gradient(180deg,rgba(255,90,0,.34),rgba(60,10,40,.55));border-color:#ff8a3d}
-.lane:nth-child(2){background:linear-gradient(180deg,rgba(0,180,255,.30),rgba(20,10,70,.55));border-color:#38d6ff}
-.lane:nth-child(3){background:linear-gradient(180deg,rgba(255,45,170,.30),rgba(50,8,60,.55));border-color:#ff5fc8}
-.lane h3{font-size:16px;letter-spacing:3px;color:#fff;text-shadow:0 2px 6px #000}
-.lane.ready{animation:pulse .8s infinite alternate}
-@keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.45)}}
-.vs{font-size:17px;font-weight:bold;color:#ffe9b8;letter-spacing:2px;margin:2px 0;text-shadow:0 2px 4px #000}
+.lane{flex:1;border-radius:14px;padding:6px 10px 8px;text-align:center;border:1px solid rgba(201,151,63,.75);background:linear-gradient(180deg,rgba(8,14,10,.55),rgba(4,6,4,.72));box-shadow:inset 0 0 40px #000a,0 10px 22px #000b;cursor:pointer}
+.lane h3{font-size:15px;letter-spacing:3px;color:#f3e2b3;text-shadow:0 2px 6px #000}
+.lane.ready{animation:pulse .8s infinite alternate;border-color:#ffd97a}
+@keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+.vs{font-size:16px;font-weight:bold;color:#f6c453;letter-spacing:2px;margin:2px 0;text-shadow:0 2px 4px #000}
 .slot{height:82px;display:grid;place-items:center}
-.mini{width:248px;height:82px;border-radius:13px;padding:6px 10px;color:#1c0b33;display:flex;align-items:center;gap:7px;border:3px solid #ffffff88;box-shadow:0 8px 18px #000a;text-align:left}
-.mini .art{font-size:44px;line-height:1;filter:drop-shadow(0 4px 4px #0006)}.hpbar{height:7px;background:#0003;border-radius:99px;margin-top:3px;width:82px}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#00c853,#b6ff5e);border-radius:99px}
-.mini .nm{font-size:16px;font-weight:bold;line-height:1.02}
-.mini .suit{font-size:12px;font-weight:bold;letter-spacing:1px}
-.mini .st{margin-left:auto;text-align:right;font-size:20px;padding-right:2px;font-weight:bold;line-height:1.1;white-space:nowrap}
-.mini .cost{width:34px;height:34px;border-radius:50%;background:#0091ff;color:#fff;font-size:21px;font-weight:bold;display:grid;place-items:center;border:3px solid #fff;flex:none}
-.empty{width:248px;height:82px;border:3px dashed #ffffff99;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:bold;letter-spacing:2px;background:rgba(0,0,0,.28)}
-#msg{text-align:center;font-size:19px;font-weight:bold;color:#7dffcb;min-height:26px;margin:5px 0 3px;text-shadow:0 2px 5px #000}
+.mini{width:252px;height:82px;border-radius:10px;padding:5px;color:#f7ead0;display:flex;align-items:center;gap:8px;border:2px solid #c9973f;box-shadow:0 10px 20px #000d,inset 0 0 0 2px #241204,inset 0 1px 0 #ffe9a888;text-align:left;background:linear-gradient(120deg,#2b1a08,#120a04 60%,#241204);position:relative;overflow:hidden}
+.mini .art{width:86px;height:70px;flex:none;border-radius:7px;border:1px solid #c9973f;background-image:url(assets/beasts.webp);background-size:500% 200%;box-shadow:inset 0 0 18px #0009}
+.hpbar{height:7px;background:#000a;border-radius:99px;margin-top:3px;width:82px;border:1px solid #6b4d1e}.hpbar i{display:block;height:100%;background:linear-gradient(180deg,#b6ff8e,#2e7d32);border-radius:99px}
+.mini .nm{font-size:15px;font-weight:bold;line-height:1.02;letter-spacing:.5px;text-shadow:0 2px 3px #000}
+.mini .suit{font-size:11px;font-weight:bold;letter-spacing:1px;color:#e6c87a}
+.mini .st{margin-left:auto;text-align:right;font-size:19px;padding-right:4px;font-weight:bold;line-height:1.15;white-space:nowrap;text-shadow:0 2px 3px #000}
+.mini .cost{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe3ff,#1565c0 60%,#0a2c5c);color:#fff;font-size:17px;font-weight:bold;display:grid;place-items:center;border:2px solid #e8d9ae;box-shadow:0 4px 9px #000c;z-index:2}
+.empty{width:252px;height:82px;border:2px dashed rgba(232,217,174,.55);border-radius:10px;display:grid;place-items:center;color:#e8d9ae;font-size:17px;font-weight:bold;letter-spacing:2px;background:rgba(0,0,0,.35);text-shadow:0 2px 4px #000}
+#msg{text-align:center;font-size:18px;font-weight:bold;color:#ffe9a8;min-height:25px;margin:5px 0 3px;text-shadow:0 2px 6px #000}
 .hand{display:flex;gap:11px;justify-content:center;align-items:stretch}
-.card{width:148px;height:144px;border-radius:16px;padding:8px 10px;color:#1c0b33;position:relative;cursor:pointer;border:4px solid #ffffff66;box-shadow:0 12px 24px #000b;flex:none;transition:transform .12s}
-.card:hover{transform:translateY(-6px)}
-.card .cost{position:absolute;top:6px;left:6px;width:38px;height:38px;border-radius:50%;background:#0091ff;color:#fff;font-size:24px;font-weight:bold;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 4px 10px #0007;z-index:2}
-.card .key{position:absolute;top:8px;right:9px;background:#1c0b33;color:#ffd23f;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:bold}
-.card .name{padding:2px 30px 0 42px;font-size:16px;font-weight:bold;line-height:1.02;min-height:33px}
-.card{overflow:hidden}.card:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none}.card .art{font-size:38px;text-align:center;line-height:1.02;filter:drop-shadow(0 6px 6px #0006);background:radial-gradient(circle at 50% 55%,rgba(255,255,255,.85),transparent 68%);border-radius:50%}.rarity{text-align:center;font-size:11px;color:#b45309;letter-spacing:3px;line-height:1}
-.card .suit{font-size:13px;font-weight:bold;letter-spacing:1px;text-align:center}
-.card .stats{display:flex;justify-content:space-between;font-size:20px;margin-top:2px;font-weight:bold}.card .stats span{background:#1c0b33;color:#fff;border-radius:99px;padding:1px 10px;border:2px solid #ffd23f}.card .stats span:last-child{color:#ff9ec7}
-.card.cant{filter:grayscale(.75) brightness(.62)}
-.sel{outline:6px solid #00ff9d;transform:translateY(-13px)!important}
-.hurt{color:#c4002f}
-#end{background:linear-gradient(180deg,#ffe259,#ff7518);color:#3a1500;border:3px solid #fff2;border-radius:16px;padding:10px 16px;font-size:23px;font-weight:bold;cursor:pointer;box-shadow:0 12px 24px #000a;line-height:1.15}
-#end:hover{filter:brightness(1.1)}
-.hint{text-align:center;font-size:12px;color:#cbb8ff;letter-spacing:1px;margin-top:4px}
-.overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,2,26,.55);z-index:5}
-.panel{text-align:center;background:linear-gradient(165deg,rgba(74,16,120,.97),rgba(24,5,58,.97));border:4px solid #ffd23f;border-radius:26px;padding:26px 52px 30px;box-shadow:0 30px 70px #000d,0 0 60px rgba(255,138,0,.45);max-width:880px}
-.panel .crown{font-size:64px;line-height:1}
-.panel h2{font-size:76px;letter-spacing:2px;color:#ffd23f;text-shadow:0 5px 0 #b33a12,0 0 38px #ff8a00;line-height:1.02}
-.panel p{font-size:24px;margin:10px 0;color:#ffe9b8}
+.card{width:148px;height:146px;border-radius:12px;padding:6px;color:#f7ead0;position:relative;cursor:pointer;border:2px solid #c9973f;box-shadow:0 16px 28px #000e,inset 0 0 0 2px #241204,inset 0 1px 0 #ffe9a899;flex:none;transition:transform .12s;overflow:hidden;background:linear-gradient(165deg,#33200c,#150b04 55%,#2b1a08)}
+.card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.card:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.22) 48%,transparent 62%);pointer-events:none;z-index:3}
+.card .cost{position:absolute;top:5px;left:5px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe3ff,#1565c0 60%,#0a2c5c);color:#fff;font-size:22px;font-weight:bold;display:grid;place-items:center;border:2px solid #e8d9ae;box-shadow:0 5px 11px #000c;z-index:2}
+.card .key{position:absolute;top:7px;right:7px;background:rgba(10,5,2,.85);color:#f6c453;border:1px solid #c9973f;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:bold;z-index:2}
+.card .art{height:72px;border-radius:8px;border:1px solid #8a6428;background-image:url(assets/beasts.webp);background-size:500% 200%;box-shadow:inset 0 -18px 24px #000a}
+.card .name{font-size:15px;font-weight:bold;line-height:1.05;letter-spacing:.5px;text-align:center;margin-top:4px;text-shadow:0 2px 3px #000;white-space:nowrap}
+.rarity{color:#f6c453;letter-spacing:2px}
+.card .suit{font-size:11px;font-weight:bold;letter-spacing:1px;text-align:center;color:#e6c87a}
+.card .stats{display:flex;justify-content:space-between;font-size:19px;margin-top:2px;font-weight:bold}
+.card .stats span{background:rgba(8,4,2,.88);color:#fff7dd;border-radius:99px;padding:0 10px;border:1px solid #c9973f;text-shadow:0 2px 3px #000}
+.card .stats span:last-child{color:#ff9d8a}
+.card.cant{filter:grayscale(.8) brightness(.55)}
+.sel{outline:3px solid #ffd97a;transform:translateY(-13px)!important;box-shadow:0 22px 36px #000f,0 0 26px rgba(255,180,60,.65)}
+.hurt{color:#ff7a5c}
+#end{background:linear-gradient(180deg,#8a6428,#5c3d12 55%,#3d2708);color:#ffe9a8;border:2px solid #c9973f;border-radius:12px;padding:10px 16px;font-size:22px;font-weight:bold;cursor:pointer;box-shadow:0 14px 26px #000d,inset 0 1px 0 #ffe9a888;line-height:1.15;letter-spacing:1px}
+#end:hover{filter:brightness(1.2)}
+.hint{text-align:center;font-size:11px;color:#d8c491;letter-spacing:1.5px;margin-top:4px;text-shadow:0 2px 4px #000}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,2,1,.45);z-index:5}
+.panel{text-align:center;border:2px solid #c9973f;border-radius:20px;padding:24px 52px 28px;box-shadow:0 34px 80px #000f,inset 0 0 0 3px #241204;max-width:900px;
+background:linear-gradient(rgba(10,5,2,.72),rgba(10,5,2,.82)),url(assets/crown.webp) center/cover}
+.panel .crown{font-size:58px;line-height:1;color:#f6c453;text-shadow:0 4px 18px #000}
+.panel h2{font-size:72px;letter-spacing:3px;color:#f6c453;text-shadow:0 3px 0 #4a2405,0 8px 30px #000,0 0 34px rgba(255,140,0,.6);line-height:1.02}
+.panel p{font-size:23px;margin:10px 0;color:#f7ead0;text-shadow:0 2px 6px #000}
+.trio{display:flex;gap:14px;justify-content:center;margin:6px 0}
+.trio i{width:150px;height:96px;border-radius:10px;border:2px solid #c9973f;background-image:url(assets/beasts.webp);background-size:500% 200%;box-shadow:0 14px 28px #000d}
 .chips{display:flex;gap:10px;justify-content:center;margin:14px 0}
-.chip{background:#170737;border:2px solid #ff9ec7;border-radius:99px;padding:6px 16px;font-size:18px;font-weight:bold;color:#fff}
-.bigbtn{background:linear-gradient(180deg,#ffe259,#ff7518);color:#3a1500;border:3px solid #fff3;border-radius:16px;padding:14px 42px;font-size:28px;font-weight:bold;cursor:pointer;box-shadow:0 14px 30px #000a}
-.bigbtn:hover{filter:brightness(1.12)}
+.chip{background:rgba(16,8,3,.9);border:1px solid #c9973f;border-radius:99px;padding:6px 16px;font-size:17px;font-weight:bold;color:#f7ead0}
+.bigbtn{background:linear-gradient(180deg,#a87c33,#6d4c16 55%,#4a3208);color:#ffe9a8;border:2px solid #e8d9ae;border-radius:14px;padding:13px 42px;font-size:27px;font-weight:bold;cursor:pointer;box-shadow:0 16px 32px #000d,inset 0 1px 0 #ffe9a899;letter-spacing:1px}
+.bigbtn:hover{filter:brightness(1.2)}
 </style></head><body><div id="app"></div>
 <script>
 const POOL=[["EMBER FOX","🦊",3,5,4,"♠ FLAME","#ffb347"],["VOID SERPENT","🐍",4,6,5,"♥ VOID","#c084fc"],["TIDE KRAKEN","🦑",5,8,7,"♣ TIDE","#67e8f9"],["STONE GOLEM","🗿",2,3,8,"♦ STONE","#d6d3d1"],["STORM HAWK","🦅",3,6,3,"♠ STORM","#fde68a"],["BLOOM DRYAD","🌸",2,2,6,"♥ BLOOM","#f9a8d4"],["IRON BOAR","🐗",4,7,5,"♦ IRON","#fca5a5"],["MOON MOTH","🦋",1,2,2,"♣ MOON","#a5b4fc"],["SOLAR LION","🦁",6,9,8,"♠ SOLAR","#fcd34d"],["FROST WOLF","🐺",3,5,5,"♥ FROST","#bae6fd"]];
 let S;
-function mk(i){let p=POOL[i%POOL.length];return{name:p[0],art:p[1],cost:p[2],atk:p[3],hp:p[4],maxhp:p[4],suit:p[5],col:p[6]}}
+function mk(i){let p=POOL[i%POOL.length];return{name:p[0],art:p[1],idx:i%POOL.length,cost:p[2],atk:p[3],hp:p[4],maxhp:p[4],suit:p[5],col:p[6]}}
 function reset(seed){S={turn:1,life:30,foe:30,energy:5,score:0,sel:-1,msg:"Pick a card (1–5), then a lane (Q/W/E). END TURN to strike!",
  hand:[0,1,4,7,9].map(mk),foeHand:5,deck:22,discard:0,lanes:[null,mk(2),null],foeLanes:[mk(3),null,mk(5)],over:""};
  if(seed==="battle"){S.turn=3;S.life=24;S.foe=19;S.energy=6;S.score=1260;S.deck=18;S.discard=4;S.foeHand=4;S.sel=0;
@@ -78,26 +78,25 @@ function reset(seed){S={turn:1,life:30,foe:30,energy:5,score:0,sel:-1,msg:"Pick 
  if(seed==="win"){S.over="win";S.foe=0;S.life=14;S.turn=7;S.score=2840;S.energy=8;S.deck=16}
  if(seed==="loss"){S.over="loss";S.life=0;S.foe=11;S.turn=8;S.score=910}}
 function card(c,i){let cls=(S.sel===i?"sel":"")+(c.cost>S.energy?" cant":"");
- return `<div class="card ${cls}" style="background:linear-gradient(160deg,${c.col},#fff7d6)" onclick="pick(${i})">
- <div class="cost">${c.cost}</div><div class="key">${i+1}</div><div class="name">${c.name}</div><div class="art">${c.art}</div>
- <div class="suit"><span class="rarity">${"★".repeat(Math.min(5,c.cost))}</span> ${c.suit}</div><div class="stats"><span>⚔ ${c.atk}</span><span>♥ ${c.hp}</span></div></div>`}
-function mini(c){return `<div class="mini" style="background:linear-gradient(120deg,${c.col},#fff7d6)">
- <div class="cost">${c.cost}</div><div class="art">${c.art}</div>
+ return `<div class="card ${cls}"  onclick="pick(${i})">
+ <div class="cost">${c.cost}</div><div class="key">${i+1}</div><div class="art" style="background-position:${(c.idx%5)*25}% ${Math.floor(c.idx/5)*100}%"></div><div class="name">${c.name}</div><div class="suit"><span class="rarity">${"★".repeat(Math.min(5,c.cost))}</span> ${c.suit}</div><div class="stats"><span>⚔ ${c.atk}</span><span>♥ ${c.hp}</span></div></div>`}
+function mini(c){return `<div class="mini" >
+ <div class="cost">${c.cost}</div><div class="art" style="background-position:${(c.idx%5)*25}% ${Math.floor(c.idx/5)*100}%"></div>
  <div><div class="nm">${c.name}</div><div class="suit">${c.suit}</div><div class="hpbar"><i style="width:${Math.max(0,c.hp/c.maxhp*100)}%"></i></div></div>
  <div class="st">⚔ ${c.atk}<br><span class="${c.hp<c.maxhp?'hurt':''}">♥ ${c.hp}</span></div></div>`}
 function slot(c,label){return `<div class="slot">${c?mini(c):`<div class="empty">${label}</div>`}</div>`}
 function power(a){return a.reduce((s,c)=>s+(c?c.atk:0),0)}
 function render(){let o="";
- if(S.over==="title")o=`<div class="overlay"><div class="panel"><div class="crown">👑</div><h2>EMBER DUEL 27</h2>
+ if(S.over==="title")o=`<div class="overlay"><div class="panel"><h2>EMBER DUEL 27</h2>
   <p><b>9 RELICS · 3 LANES · 1 CROWN</b> — outlast the Void Court</p>
-  <div style="font-size:52px;letter-spacing:18px;line-height:1.1">🦊 🦑 🦁</div>
+  <div class="trio"><i style="background-position:0% 0%"></i><i style="background-position:50% 0%"></i><i style="background-position:75% 100%"></i></div>
   <div style="font-size:17px;font-weight:bold;color:#7dffcb">⚔ 5–8–9 POWER &nbsp;·&nbsp; ♥ 4–7–8 LIFE &nbsp;·&nbsp; ★★★★★</div>
   <div class="chips"><span class="chip">♥ 30 LIFE</span><span class="chip">⚡ 8 ENERGY</span><span class="chip">🃏 27 CARDS</span><span class="chip">⚔ 10 BEASTS</span></div>
   <button class="bigbtn" onclick="S.over='';render()">▶ PLAY DUEL</button></div></div>`;
- if(S.over==="win")o=`<div class="overlay"><div class="panel"><div class="crown">👑</div><div style="font-size:40px;color:#ffd23f;letter-spacing:12px">★★★</div><h2>VICTORY!</h2><p>🎉 The Void Court falls — the Crown is yours! 🎉</p>
+ if(S.over==="win")o=`<div class="overlay"><div class="panel"><div class="crown">♛</div><div style="font-size:40px;color:#ffd23f;letter-spacing:12px">★★★</div><h2>VICTORY!</h2><p>🎉 The Void Court falls — the Crown is yours! 🎉</p>
   <div class="chips"><span class="chip">★ SCORE ${S.score}</span><span class="chip">TURNS ${S.turn}</span><span class="chip">♥ LIFE ${S.life}/30</span><span class="chip">⚔ POWER ${power(S.lanes)}–${power(S.foeLanes)}</span></div>
   <button class="bigbtn" onclick="reset();render()">↻ PLAY AGAIN</button></div></div>`;
- if(S.over==="loss")o=`<div class="overlay"><div class="panel"><div class="crown">💀</div><h2>DEFEAT</h2><p>The Void Court keeps the Crown… this time.</p>
+ if(S.over==="loss")o=`<div class="overlay"><div class="panel"><div class="crown">☠</div><h2>DEFEAT</h2><p>The Void Court keeps the Crown… this time.</p>
   <div class="chips"><span class="chip">★ SCORE ${S.score}</span><span class="chip">TURNS ${S.turn}</span><span class="chip">☠ FOE ${S.foe}/30</span></div>
   <button class="bigbtn" onclick="reset();render()">↻ REMATCH</button></div></div>`;
  document.getElementById("app").innerHTML=`
